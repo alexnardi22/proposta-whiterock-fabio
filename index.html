@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>White Rock Investor Portal — Proposta</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Instrument+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111110;
+    --ink-2: #2E2E2B;
+    --ink-3: #5C5C57;
+    --ink-4: #9A9A93;
+    --paper: #FAFAF7;
+    --paper-2: #F2F1EC;
+    --paper-3: #E8E6DF;
+    --gold: #9A7A2E;
+    --gold-mid: #B8952A;
+    --gold-light: #CCA84A;
+    --gold-pale: #F5EDD8;
+    --teal: #1A6B52;
+    --teal-pale: #E2F0EA;
+    --accent: #2C4A6E;
+    --accent-pale: #E8EFF8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Instrument Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── COVER ─── */
+  .cover {
+    min-height: 100vh;
+    background: #0E1218;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 52px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover-texture {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .cover-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,149,42,0.12) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+    pointer-events: none;
+  }
+
+  .cover-glow-2 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(44,74,110,0.15) 0%, transparent 70%);
+    bottom: 50px;
+    left: -50px;
+    pointer-events: none;
+  }
+
+  .cover-bar {
+    position: absolute;
+    left: 72px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(184,149,42,0.4) 30%, rgba(184,149,42,0.4) 70%, transparent);
+  }
+
+  .cover-header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 28px;
+  }
+
+  .cover-logo-mark {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .cover-logo-icon {
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(184,149,42,0.4);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cover-logo-icon svg { width: 16px; height: 16px; }
+
+  .cover-logo-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.05em;
+  }
+
+  .cover-meta {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.08em;
+  }
+
+  .cover-body {
+    position: relative;
+    padding-left: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  .cover-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 28px;
+  }
+
+  .cover-tag-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold-light);
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(44px, 7vw, 80px);
+    line-height: 1.0;
+    color: #FAFAF7;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+
+  .cover-title-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    line-height: 1.1;
+    color: var(--gold-light);
+    font-style: italic;
+    margin-bottom: 36px;
+  }
+
+  .cover-desc {
+    font-size: 16px;
+    color: rgba(255,255,255,0.45);
+    max-width: 500px;
+    line-height: 1.75;
+    font-weight: 300;
+    margin-bottom: 52px;
+  }
+
+  .cover-divider {
+    width: 48px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold-mid), transparent);
+    margin-bottom: 36px;
+  }
+
+  .cover-prepared-for {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cover-prepared-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+  }
+
+  .cover-prepared-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .cover-footer {
+    position: relative;
+    padding-left: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .cover-footer-from {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .cover-footer-from strong {
+    display: block;
+    color: rgba(255,255,255,0.55);
+    font-weight: 500;
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  .cover-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    position: absolute;
+    right: 0;
+    bottom: -10px;
+  }
+
+  /* ─── NAV ─── */
+  .nav {
+    background: var(--paper);
+    border-bottom: 1px solid var(--paper-3);
+    padding: 0 72px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    height: 52px;
+    gap: 36px;
+    overflow-x: auto;
+  }
+
+  .nav a {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-4);
+    text-decoration: none;
+    white-space: nowrap;
+    letter-spacing: 0.06em;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .nav a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* ─── LAYOUT ─── */
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 80px 72px;
+  }
+
+  @media (max-width: 640px) {
+    .cover { padding: 36px 28px; }
+    .cover-bar { left: 28px; }
+    .cover-header, .cover-body, .cover-footer { padding-left: 16px; }
+    .nav { padding: 0 28px; }
+    .page { padding: 56px 28px; }
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  .lead {
+    font-size: 17px;
+    color: var(--ink-3);
+    line-height: 1.8;
+    max-width: 620px;
+    font-weight: 300;
+    margin-bottom: 52px;
+  }
+
+  .rule {
+    height: 1px;
+    background: var(--paper-3);
+    margin: 72px 0;
+    max-width: 860px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ─── VISION CARDS ─── */
+  .vision-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--paper-3);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 48px;
+  }
+
+  @media (max-width: 580px) { .vision-grid { grid-template-columns: 1fr; } }
+
+  .vision-card {
+    background: var(--paper);
+    padding: 32px;
+  }
+
+  .vision-card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .icon-gold { background: var(--gold-pale); }
+  .icon-teal { background: var(--teal-pale); }
+  .icon-blue { background: var(--accent-pale); }
+  .icon-gray { background: var(--paper-2); }
+
+  .vision-card h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .vision-card p {
+    font-size: 13px;
+    color: var(--ink-3);
+    line-height: 1.65;
+  }
+
+  /* ─── QUOTE BLOCK ─── */
+  .quote-block {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 16px;
+    padding: 40px 48px;
+    margin: 48px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quote-block::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    color: rgba(255,255,255,0.05);
+    position: absolute;
+    top: -10px;
+    left: 28px;
+    line-height: 1;
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 2.5vw, 24px);
+    line-height: 1.55;
+    color: rgba(255,255,255,0.88);
+    font-style: italic;
+    position: relative;
+  }
+
+  .quote-attr {
+    margin-top: 20px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.08em;
+    position: relative;
+  }
+
+  /* ─── PHASES ─── */
+  .phases { display: flex; flex-direction: column; }
+
+  .phase {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 48px;
+    padding: 48px 0;
+    border-bottom: 1px solid var(--paper-3);
+  }
+
+  .phase:last-child { border-bottom: none; }
+
+  @media (max-width: 580px) {
+    .phase { grid-template-columns: 1fr; gap: 20px; }
+  }
+
+  .phase-left {}
+
+  .phase-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    color: var(--paper-3);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .phase-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 3px;
+    margin-bottom: 16px;
+  }
+
+  .badge-gold { background: var(--gold-pale); color: var(--gold); }
+  .badge-blue { background: var(--accent-pale); color: var(--accent); }
+  .badge-teal { background: var(--teal-pale); color: var(--teal); }
+
+  .phase-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .phase-timing {
+    font-size: 12px;
+    color: var(--ink-4);
+    margin-top: 6px;
+  }
+
+  .phase-right h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.25;
+  }
+
+  .phase-right .phase-desc {
+    font-size: 14px;
+    color: var(--ink-3);
+    line-height: 1.75;
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+
+  .benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+
+  .benefit-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--gold-pale);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .benefit-dot svg { width: 10px; height: 10px; }
+
+  /* ─── INVESTMENT ─── */
+  .invest-hero {
+    background: var(--ink);
+    border-radius: 20px;
+    padding: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .invest-hero::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,149,42,0.1) 0%, transparent 70%);
+    top: -80px;
+    right: -80px;
+  }
+
+  .invest-hero-left h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+
+  .invest-hero-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .invest-hero-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.3);
+    margin-top: 8px;
+  }
+
+  .invest-hero-right {
+    text-align: right;
+    position: relative;
+  }
+
+  .invest-hero-retainer {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1;
+  }
+
+  .invest-hero-retainer span {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+    font-weight: 300;
+  }
+
+  .invest-hero-retainer-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 580px) {
+    .invest-hero { flex-direction: column; align-items: flex-start; }
+    .invest-hero-right { text-align: left; }
+  }
+
+  .phase-breakdown {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 580px) { .phase-breakdown { grid-template-columns: 1fr; } }
+
+  .breakdown-item {
+    background: var(--paper-2);
+    border: 1px solid var(--paper-3);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .breakdown-phase {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+    margin-bottom: 6px;
+  }
+
+  .breakdown-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .breakdown-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold);
+  }
+
+  .breakdown-timing {
+    font-size: 11px;
+    color: var(--ink-4);
+    margin-top: 4px;
+  }
+
+  /* PAYMENT FLOW */
+  .payment-flow {
+    background: var(--paper-2);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 32px;
+  }
+
+  .payment-flow-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .payment-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+
+  .payment-steps::before {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: var(--paper-3);
+  }
+
+  @media (max-width: 580px) {
+    .payment-steps { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .payment-steps::before { display: none; }
+  }
+
+  .pstep { text-align: center; position: relative; }
+
+  .pstep-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+  }
+
+  .pstep-active .pstep-circle {
+    background: var(--gold);
+    color: white;
+  }
+
+  .pstep-inactive .pstep-circle {
+    background: var(--paper);
+    border: 1px solid var(--paper-3);
+    color: var(--ink-4);
+  }
+
+  .pstep-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-2);
+    margin-bottom: 2px;
+  }
+
+  .pstep-val {
+    font-size: 12px;
+    color: var(--gold);
+  }
+
+  .pstep-note {
+    font-size: 11px;
+    color: var(--ink-4);
+  }
+
+  /* ─── CLOSING ─── */
+  .closing {
+    background: #0E1218;
+    padding: 96px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .closing-glow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,149,42,0.08) 0%, transparent 70%);
+    bottom: -100px;
+    right: -100px;
+  }
+
+  .closing-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .closing-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 20px;
+  }
+
+  .closing-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    color: rgba(255,255,255,0.9);
+    line-height: 1.15;
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+
+  .closing-title em {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  .closing-body {
+    font-size: 16px;
+    color: rgba(255,255,255,0.38);
+    line-height: 1.85;
+    max-width: 540px;
+    font-weight: 300;
+    margin-bottom: 56px;
+  }
+
+  .closing-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--gold-mid);
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-bottom: 56px;
+    transition: background 0.2s;
+  }
+
+  .closing-cta:hover { background: var(--gold-light); }
+
+  .closing-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 40px;
+    margin-bottom: 64px;
+  }
+
+  @media (max-width: 580px) {
+    .closing { padding: 64px 28px; }
+    .closing-contact-grid { grid-template-columns: 1fr; gap: 20px; }
+  }
+
+  .closing-contact-item {}
+
+  .closing-contact-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.2);
+    margin-bottom: 4px;
+  }
+
+  .closing-contact-value {
+    font-size: 15px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .closing-sig-line {
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+    margin-bottom: 32px;
+  }
+
+  .closing-sig {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .closing-sig-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold-light);
+  }
+
+  .closing-sig-role {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    margin-top: 4px;
+  }
+
+  .closing-validity {
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+    text-align: right;
+    line-height: 1.7;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .cover-tag, .cover-title, .cover-title-sub, .cover-desc, .cover-divider, .cover-prepared-for {
+    animation: fadeUp 0.8s ease both;
+  }
+  .cover-title { animation-delay: 0.1s; }
+  .cover-title-sub { animation-delay: 0.2s; }
+  .cover-desc { animation-delay: 0.3s; }
+  .cover-divider { animation-delay: 0.4s; }
+  .cover-prepared-for { animation-delay: 0.5s; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="cover-texture"></div>
+  <div class="cover-glow"></div>
+  <div class="cover-glow-2"></div>
+  <div class="cover-bar"></div>
+
+  <header class="cover-header">
+    <div class="cover-logo-mark">
+      <div class="cover-logo-icon">
+        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="5" height="5" rx="1" fill="rgba(184,149,42,0.6)"/>
+          <rect x="9" y="2" width="5" height="5" rx="1" fill="rgba(184,149,42,0.3)"/>
+          <rect x="2" y="9" width="5" height="5" rx="1" fill="rgba(184,149,42,0.3)"/>
+          <rect x="9" y="9" width="5" height="5" rx="1" fill="rgba(184,149,42,0.6)"/>
+        </svg>
+      </div>
+      <span class="cover-logo-text">Alexandre Nardi</span>
+    </div>
+    <div class="cover-meta">Abril 2026</div>
+  </header>
+
+  <div class="cover-body">
+    <div class="cover-tag">
+      <span class="cover-tag-dot"></span>
+      Proposta Comercial
+    </div>
+    <h1 class="cover-title">White Rock</h1>
+    <div class="cover-title-sub">Investor Portal</div>
+    <p class="cover-desc">
+      Uma plataforma sob medida para a White Rock — onde cada investidor acompanha seus projetos em tempo real, e o Fábio gerencia tudo de um painel central, sem planilhas e sem mensagens manuais.
+    </p>
+    <div class="cover-divider"></div>
+    <div class="cover-prepared-for">
+      <div class="cover-prepared-label">Preparado exclusivamente para</div>
+      <div class="cover-prepared-name">Fábio Monti — White Rock</div>
+    </div>
+  </div>
+
+  <footer class="cover-footer">
+    <div class="cover-footer-from">
+      Desenvolvido por
+      <strong>Alexandre Nardi · Orlando, FL</strong>
+    </div>
+    <div class="cover-number">01</div>
+  </footer>
+</section>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#cenario">O Cenário</a>
+  <a href="#solucao">A Solução</a>
+  <a href="#entrega">Entrega</a>
+  <a href="#investimento">Investimento</a>
+  <a href="#contato">Contato</a>
+</nav>
+
+<!-- CENÁRIO -->
+<section id="cenario">
+  <div class="page">
+    <div class="eyebrow reveal">O Cenário Atual</div>
+    <h2 class="section-title reveal">O negócio cresceu.<br>A operação ainda não.</h2>
+    <p class="lead reveal">
+      Com 15 obras ativas e a meta de chegar em 40 por ano, a White Rock já provou o modelo. O próximo passo não é trabalhar mais — é construir a estrutura que permite crescer sem que tudo passe pelo Fábio.
+    </p>
+
+    <div class="vision-grid reveal">
+      <div class="vision-card">
+        <div class="vision-card-icon icon-gold">📋</div>
+        <h3>Controle fragmentado</h3>
+        <p>Planilhas, Power BI, Word, WhatsApp — cada ferramenta faz uma parte, mas nenhuma tem a visão completa. Integrar tudo é trabalho manual do Fábio.</p>
+      </div>
+      <div class="vision-card">
+        <div class="vision-card-icon icon-teal">💬</div>
+        <h3>Mensageria que consome tempo</h3>
+        <p>Cada atualização de fase, cada cobrança, cada resposta de investidor é feita individualmente. Um trabalho que o sistema pode fazer sozinho.</p>
+      </div>
+      <div class="vision-card">
+        <div class="vision-card-icon icon-blue">👁</div>
+        <h3>Investidor sem visibilidade</h3>
+        <p>Para saber o status da obra, o próximo pagamento ou o retorno projetado, o investidor precisa ligar. Isso gera dependência e reduz a percepção de profissionalismo.</p>
+      </div>
+      <div class="vision-card">
+        <div class="vision-card-icon icon-gray">📈</div>
+        <h3>Escala com teto</h3>
+        <p>A meta de 40 obras por ano é impossível se cada nova obra adiciona a mesma carga operacional. O sistema é o que remove esse teto.</p>
+      </div>
+    </div>
+
+    <div class="quote-block reveal">
+      <p class="quote-text">O investidor precisa abrir o portal e sentir que está olhando para um produto da XP ou do BTG — não para uma planilha.</p>
+      <p class="quote-attr">— Visão compartilhada na conversa de 2 de abril</p>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- SOLUÇÃO -->
+<section id="solucao">
+  <div class="page">
+    <div class="eyebrow reveal">A Solução</div>
+    <h2 class="section-title reveal">Um portal que trabalha<br>enquanto o Fábio fecha negócios</h2>
+    <p class="lead reveal">
+      O White Rock Investor Portal centraliza obras, investidores, fases, contratos e comunicação em uma plataforma web — com dashboard individual por investidor, automações completas e um agente de inteligência artificial que responde perguntas em tempo real.
+    </p>
+
+    <div class="vision-grid reveal">
+      <div class="vision-card">
+        <div class="vision-card-icon icon-gold">🏗</div>
+        <h3>Painel central do Fábio</h3>
+        <p>Visão completa de todas as obras, fases, investidores e financeiro em um só lugar. O que hoje são três ferramentas vira uma tela.</p>
+      </div>
+      <div class="vision-card">
+        <div class="vision-card-icon icon-blue">🔐</div>
+        <h3>Portal individual do investidor</h3>
+        <p>Cada investidor acessa com login próprio. Vê seus projetos, aportes realizados, retorno projetado e fotos das fases — sem precisar ligar.</p>
+      </div>
+      <div class="vision-card">
+        <div class="vision-card-icon icon-teal">⚡</div>
+        <h3>Automação completa</h3>
+        <p>Alertas por e-mail programados, invoices geradas automaticamente, notificações de fase concluída — tudo sem intervenção manual.</p>
+      </div>
+      <div class="vision-card">
+        <div class="vision-card-icon icon-gray">🤖</div>
+        <h3>Agente de IA</h3>
+        <p>O investidor pergunta por mensagem ou áudio: "quando é meu próximo aporte?" — o sistema responde na hora, com os dados reais do projeto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ENTREGA -->
+<section id="entrega">
+  <div class="page">
+    <div class="eyebrow reveal">Plano de Entrega</div>
+    <h2 class="section-title reveal">Três fases.<br>Valor desde o primeiro dia.</h2>
+    <p class="lead reveal">
+      O sistema é construído em etapas sequenciais. A primeira fase já resolve as principais dores operacionais. As seguintes elevam a experiência do investidor e automatizam ainda mais.
+    </p>
+
+    <div class="phases">
+
+      <div class="phase reveal">
+        <div class="phase-left">
+          <div class="phase-num">01</div>
+          <div class="phase-badge badge-gold">Prioritária</div>
+          <div class="phase-price">$10,500</div>
+          <div class="phase-timing">6 a 8 semanas</div>
+        </div>
+        <div class="phase-right">
+          <h3>Core operacional — libera o Fábio</h3>
+          <p class="phase-desc">O MVP que elimina o trabalho manual do dia a dia. Cadastro de obras e investidores, pipeline de fases, controle financeiro previsto versus real, invoices automáticas e alertas programados por e-mail. O investidor já tem acesso ao portal com login próprio.</p>
+          <div class="benefits">
+            <div class="benefit">
+              <div class="benefit-dot">
+                <svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 3" stroke="#9A7A2E" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              Fim das invoices geradas no Word
+            </div>
+            <div class="benefit">
+              <div class="benefit-dot">
+                <svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 3" stroke="#9A7A2E" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              Alertas de cobrança enviados automaticamente
+            </div>
+            <div class="benefit">
+              <div class="benefit-dot">
+                <svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 3" stroke="#9A7A2E" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              Cada investidor acessa seu portal com login próprio
+            </div>
+            <div class="benefit">
+              <div class="benefit-dot">
+                <svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 3" stroke="#9A7A2E" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              Cronograma financeiro previsto vs. realizado por obra
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase reveal">
+        <div class="phase-left">
+          <div class="phase-num">02</div>
+          <div class="phase-badge badge-blue">Alto impacto</div>
+          <div class="phase-price">$5,500</div>
+          <div class="phase-timing">4 a 6 semanas</div>
+        </div>
+        <div class="phase-right">
+          <h3>Dashboard sofisticado — a experiência que impressiona</h3>
+          <p class="phase-desc">A camada visual que faz o investidor mostrar o portal para os amigos. Interface refinada no padrão de fintechs, retorno projetado calculado em tempo real, galeria de fotos por fase da obra, armazenamento de documentos e contrato digital integrado.</p>
+          <div class="benefits">
+            <div class="benefit">
+              <div class="benefit-dot">
+                <svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 3" stroke="#9A7A2E" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              TIR e ROI calculados ao vivo conforme o mercado muda
+            </div>
+            <div class="benefit">
+              <div class="benefit-dot">
+                <svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 3" stroke="#9A7A2E" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              Fotos e documentos organizados por fase de obra
+            </div>
+            <div class="benefit">
+              <div class="benefit-dot">
+                <svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 3" stroke="#9A7A2E" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              Vistoria de campo: responsável tira foto, fase avança automaticamente
+            </div>
+            <div class="benefit">
+              <div class="benefit-dot">
+                <svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 3" stroke="#9A7A2E" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              Contrato gerado e assinado digitalmente dentro do portal
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase reveal">
+        <div class="phase-left">
+          <div class="phase-num">03</div>
+          <div class="phase-badge badge-teal">IA</div>
+          <div class="phase-price">$4,000</div>
+          <div class="phase-timing">3 a 4 semanas</div>
+        </div>
+        <div class="phase-right">
+          <h3>Agente inteligente — o Fábio disponível 24h</h3>
+          <p class="phase-desc">Um agente de inteligência artificial conectado à base de dados do portal. O investidor envia uma mensagem ou áudio pelo Telegram e recebe a resposta na hora — status da obra, próximo pagamento, retorno projetado — sem intervenção do Fábio.</p>
+          <div class="benefits">
+            <div class="benefit">
+              <div class="benefit-dot">
+                <svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 3" stroke="#9A7A2E" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              Respostas humanizadas por voz ou texto, a qualquer hora
+            </div>
+            <div class="benefit">
+              <div class="benefit-dot">
+                <svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 3" stroke="#9A7A2E" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              Consulta dados reais do projeto em tempo real
+            </div>
+            <div class="benefit">
+              <div class="benefit-dot">
+                <svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 3" stroke="#9A7A2E" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              Libera o Fábio de responder dúvidas operacionais
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- INVESTIMENTO -->
+<section id="investimento">
+  <div class="page">
+    <div class="eyebrow reveal">Investimento</div>
+    <h2 class="section-title reveal">Claro, justo<br>e sem surpresas.</h2>
+    <p class="lead reveal">
+      Valores fechados por fase. O pagamento acompanha as entregas — sem desembolso total adiantado, sem risco de escopo aberto.
+    </p>
+
+    <div class="invest-hero reveal">
+      <div class="invest-hero-left">
+        <h3>Investimento total</h3>
+        <div class="invest-hero-amount">$20,000</div>
+        <div class="invest-hero-sub">Sistema completo — fases 1, 2 e 3</div>
+
+      </div>
+      <div class="invest-hero-right">
+        <div class="invest-hero-retainer">$900 <span>/ mês</span></div>
+        <div class="invest-hero-retainer-label">Manutenção e evolução contínua</div>
+      </div>
+    </div>
+
+    <div class="phase-breakdown reveal">
+      <div class="breakdown-item">
+        <div class="breakdown-phase">Fase 01</div>
+        <div class="breakdown-name">Core operacional</div>
+        <div class="breakdown-price">$10,500</div>
+        <div class="breakdown-timing">6 a 8 semanas</div>
+      </div>
+      <div class="breakdown-item">
+        <div class="breakdown-phase">Fase 02</div>
+        <div class="breakdown-name">Dashboard sofisticado</div>
+        <div class="breakdown-price">$5,500</div>
+        <div class="breakdown-timing">Após validação fase 1</div>
+      </div>
+      <div class="breakdown-item">
+        <div class="breakdown-phase">Fase 03</div>
+        <div class="breakdown-name">Agente IA</div>
+        <div class="breakdown-price">$4,000</div>
+        <div class="breakdown-timing">Após fase 2 pronta</div>
+      </div>
+    </div>
+
+    <div class="payment-flow reveal">
+      <div class="payment-flow-title">Como funciona o pagamento</div>
+      <div class="payment-steps">
+        <div class="pstep pstep-active">
+          <div class="pstep-circle">1</div>
+          <div class="pstep-label">Kick-off</div>
+          <div class="pstep-val">$5,250</div>
+          <div class="pstep-note">50% da fase 1</div>
+        </div>
+        <div class="pstep pstep-inactive">
+          <div class="pstep-circle">2</div>
+          <div class="pstep-label">Entrega fase 1</div>
+          <div class="pstep-val">$5,250</div>
+          <div class="pstep-note">Sistema no ar</div>
+        </div>
+        <div class="pstep pstep-inactive">
+          <div class="pstep-circle">3</div>
+          <div class="pstep-label">Início fase 2</div>
+          <div class="pstep-val">$2,750</div>
+          <div class="pstep-note">50% da fase 2</div>
+        </div>
+        <div class="pstep pstep-inactive">
+          <div class="pstep-circle">4</div>
+          <div class="pstep-label">Entrega fase 2</div>
+          <div class="pstep-val">$2,750</div>
+          <div class="pstep-note">+ retainer ativo</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing" id="contato">
+  <div class="closing-glow"></div>
+  <div class="closing-inner">
+    <div class="closing-eyebrow">Próximos Passos</div>
+    <h2 class="closing-title">
+      Pronto para<br>
+      <em>tirar do papel?</em>
+    </h2>
+    <p class="closing-body">
+      Uma conversa de 30 minutos para alinhar o escopo da fase 1 e definir o início. O sistema pode estar em produção em até 8 semanas a partir do kickoff.
+    </p>
+
+    <a class="closing-cta" href="https://wa.me/14077798334">
+      Agendar conversa →
+    </a>
+
+    <div class="closing-contact-grid">
+      <div class="closing-contact-item">
+        <div class="closing-contact-label">WhatsApp</div>
+        <div class="closing-contact-value">+1 (407) 779-8334</div>
+      </div>
+      <div class="closing-contact-item">
+        <div class="closing-contact-label">E-mail</div>
+        <div class="closing-contact-value">alex.nardi@hotmail.com</div>
+      </div>
+      <div class="closing-contact-item">
+        <div class="closing-contact-label">Localização</div>
+        <div class="closing-contact-value">Orlando, Florida</div>
+      </div>
+    </div>
+
+    <div class="closing-sig-line"></div>
+    <div class="closing-sig">
+      <div>
+        <div class="closing-sig-name">Alexandre Nardi</div>
+        <div class="closing-sig-role">Desenvolvimento de sistemas · Orlando, FL</div>
+      </div>
+      <div class="closing-validity">
+        Proposta válida por 30 dias<br>
+        Abril 2026
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
